@@ -53,6 +53,7 @@ class SFB_Admin {
 		if ( 'checkbox' === $type ) { printf('<label class="sfb-toggle"><input type="checkbox" id="%s" name="%s" value="1" %s><span>Enabled</span></label>', $field_id, $name, checked($v,1,false)); }
 		elseif ( 'color' === $type ) { printf('<input type="text" class="sfb-color-picker" id="%s" name="%s" value="%s">', $field_id,$name,esc_attr($v)); }
 		elseif ( 'textarea' === $type ) { printf('<textarea class="large-text code" rows="7" id="%s" name="%s">%s</textarea>', $field_id,$name,esc_textarea($v)); }
+		elseif ( 'text' === $type ) { printf('<input type="text" class="regular-text" id="%s" name="%s" value="%s">', $field_id,$name,esc_attr((string) $v)); }
 		elseif ( 'select' === $type ) {
 			$options = array();
 			if ('layout' === $id) $options = array('plain'=>'Minimal text','pill'=>'Rounded pill','bar'=>'Full-width bar','boxed'=>'Bordered box');
